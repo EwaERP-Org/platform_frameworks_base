@@ -22,10 +22,16 @@ import static android.view.WindowManager.LayoutParams.PRIVATE_FLAG_FORCE_SHOW_ST
 
 import android.content.Context;
 import android.content.res.Resources;
+import android.database.ContentObserver;
 import android.graphics.PixelFormat;
 import android.os.Binder;
+import android.os.Handler;
+import android.os.Looper;
+import android.os.UserHandle;
+import android.provider.Settings;
 import android.util.Log;
 import android.view.Gravity;
+import android.view.View;
 import android.view.ViewGroup;
 import android.view.WindowManager;
 
@@ -42,6 +48,9 @@ import javax.inject.Singleton;
 public class StatusBarWindowController {
     private static final String TAG = "StatusBarWindowController";
     private static final boolean DEBUG = false;
+    // EWA OS: Settings.Global key; 0 hides the status bar window (apps get the whole screen),
+    // 1 or unset shows it as usual. EWA Desktop sets it while the kiosk is locked.
+    private static final String EWA_STATUS_BAR_VISIBLE = "ewa_status_bar_visible";
 
     private final Context mContext;
     private final WindowManager mWindowManager;
@@ -116,6 +125,26 @@ public class StatusBarWindowController {
 
         mWindowManager.addView(mStatusBarView, mLp);
         mLpChanged.copyFrom(mLp);
+
+        mContext.getContentResolver().registerContentObserver(
+                Settings.Global.getUriFor(EWA_STATUS_BAR_VISIBLE), false,
+                new ContentObserver(new Handler(Looper.getMainLooper())) {
+                    @Override
+                    public void onChange(boolean selfChange) {
+                        applyEwaStatusBarVisible();
+                    }
+                }, UserHandle.USER_ALL);
+        applyEwaStatusBarVisible();
+    }
+
+    /**
+     * EWA OS: shows or hides the status bar window by {@link #EWA_STATUS_BAR_VISIBLE}. A hidden
+     * (GONE) window has no surface, so it gives no status bar insets and cannot be pulled down.
+     */
+    private void applyEwaStatusBarVisible() {
+        final boolean visible = Settings.Global.getInt(mContext.getContentResolver(),
+                EWA_STATUS_BAR_VISIBLE, 1) != 0;
+        mStatusBarView.setVisibility(visible ? View.VISIBLE : View.GONE);
     }
 
     /** Set force status bar visible. */
