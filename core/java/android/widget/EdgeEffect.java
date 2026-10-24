@@ -58,6 +58,9 @@ public class EdgeEffect {
     @SuppressWarnings("UnusedDeclaration")
     private static final String TAG = "EdgeEffect";
 
+    // EWA OS: no overscroll glow at the end of lists anywhere in the system
+    private static final boolean EWA_NO_GLOW = true;
+
     // Time it will take the effect to fully recede in ms
     private static final int RECEDE_TIME = 600;
 
@@ -162,7 +165,7 @@ public class EdgeEffect {
      * @return true if animation is finished, false if drawing should continue on the next frame.
      */
     public boolean isFinished() {
-        return mState == STATE_IDLE;
+        return EWA_NO_GLOW || mState == STATE_IDLE;
     }
 
     /**
@@ -353,6 +356,10 @@ public class EdgeEffect {
      *         animation
      */
     public boolean draw(Canvas canvas) {
+        if (EWA_NO_GLOW) {
+            mState = STATE_IDLE;
+            return false;
+        }
         update();
 
         final int count = canvas.save();
