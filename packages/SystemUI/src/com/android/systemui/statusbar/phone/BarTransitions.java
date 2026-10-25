@@ -157,7 +157,7 @@ public class BarTransitions {
     }
 
     protected static class BarBackgroundDrawable extends Drawable {
-        private final int mOpaque;
+        private int mOpaque;
         private final int mSemiTransparent;
         private final int mTransparent;
         private final int mWarning;
@@ -238,6 +238,13 @@ public class BarTransitions {
         public void setColorOverride(Integer color) {
             if (mColorOverride == color) return;
             mColorOverride = color;
+            invalidateSelf();
+        }
+
+        /** EWA OS: color of the opaque bar (navigation bar color from settings). */
+        public void setOpaqueColor(int color) {
+            if (mOpaque == color) return;
+            mOpaque = color;
             invalidateSelf();
         }
 

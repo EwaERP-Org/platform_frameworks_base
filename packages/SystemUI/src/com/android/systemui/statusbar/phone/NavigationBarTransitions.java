@@ -21,10 +21,14 @@ import static android.view.WindowManagerPolicyConstants.NAV_BAR_MODE_3BUTTON;
 import static com.android.systemui.util.Utils.isGesturalModeOnDefaultDisplay;
 
 import android.content.Context;
+import android.database.ContentObserver;
+import android.graphics.Color;
 import android.graphics.Rect;
 import android.os.Handler;
 import android.os.RemoteException;
 import android.os.ServiceManager;
+import android.os.UserHandle;
+import android.provider.Settings;
 import android.util.SparseArray;
 import android.view.Display;
 import android.view.IWallpaperVisibilityListener;
@@ -68,6 +72,16 @@ public final class NavigationBarTransitions extends BarTransitions implements
     private List<DarkIntensityListener> mDarkIntensityListeners;
 
     private final Handler mHandler = Handler.getMain();
+
+    // EWA OS: Settings.Global key with the color of the opaque navigation bar ("#RRGGBB");
+    // black when unset or invalid. EWA Desktop sets it to the color of its window title bar.
+    private static final String EWA_NAVIGATION_BAR_COLOR = "ewa_navigation_bar_color";
+    private final ContentObserver mEwaColorObserver = new ContentObserver(mHandler) {
+        @Override
+        public void onChange(boolean selfChange) {
+            applyEwaNavigationBarColor();
+        }
+    };
     private final IWallpaperVisibilityListener mWallpaperVisibilityListener =
             new IWallpaperVisibilityListener.Stub() {
         @Override
@@ -86,6 +100,10 @@ public final class NavigationBarTransitions extends BarTransitions implements
         mAllowAutoDimWallpaperNotVisible = view.getContext().getResources()
                 .getBoolean(R.bool.config_navigation_bar_enable_auto_dim_no_visible_wallpaper);
         mDarkIntensityListeners = new ArrayList();
+        view.getContext().getContentResolver().registerContentObserver(
+                Settings.Global.getUriFor(EWA_NAVIGATION_BAR_COLOR), false, mEwaColorObserver,
+                UserHandle.USER_ALL);
+        applyEwaNavigationBarColor();
 
         IWindowManager windowManagerService = Dependency.get(IWindowManager.class);
         try {
@@ -114,6 +132,7 @@ public final class NavigationBarTransitions extends BarTransitions implements
 
     @Override
     public void destroy() {
+        mView.getContext().getContentResolver().unregisterContentObserver(mEwaColorObserver);
         IWindowManager windowManagerService = Dependency.get(IWindowManager.class);
         try {
             windowManagerService.unregisterWallpaperVisibilityListener(mWallpaperVisibilityListener,
@@ -129,6 +148,23 @@ public final class NavigationBarTransitions extends BarTransitions implements
         if (mAutoDim == autoDim) return;
         mAutoDim = autoDim;
         applyLightsOut(true, false);
+    }
+
+    /**
+     * EWA OS: color of the opaque navigation bar from {@link #EWA_NAVIGATION_BAR_COLOR}. Other
+     * modes (transparent, translucent) are unchanged, so the button colors stay as usual.
+     */
+    private void applyEwaNavigationBarColor() {
+        final Context context = mView.getContext();
+        int color = context.getColor(R.color.system_bar_background_opaque);
+        String value = Settings.Global.getString(context.getContentResolver(),
+                EWA_NAVIGATION_BAR_COLOR);
+        if (value != null) {
+            value = value.trim().replace("'", "").replace("\"", "");
+            if (!value.startsWith("#")) value = "#" + value;
+            if (value.matches("#[0-9A-Fa-f]{6}")) color = Color.parseColor(value);
+        }
+        mBarBackground.setOpaqueColor(color);
     }
 
     void setBackgroundFrame(Rect frame) {
