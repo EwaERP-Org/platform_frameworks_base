@@ -75,7 +75,6 @@
     <string name="quick_settings_region_screenshot_label">Partial</string>
 
     <!-- Spidey Analog clock -->
-    <string name="clock_title_spidey" translatable="false">Spidey</string>
 
     <!-- Spectrum Analog clock -->
     <string name="clock_title_spectrum" translatable="false">Spectrum</string>
@@ -87,22 +86,17 @@
     <string name="clock_title_sneeky" translatable="false">Sneeky</string>
 
     <!-- Bliss Analog clock -->
-    <string name="clock_title_bliss" translatable="false">Bliss</string>
 
     <!-- Custom num Analog clock -->
     <string name="clock_title_custom_num" translatable="false">Custom-Num</string>
 
     <!-- Oneplus Numbers clock -->
-    <string name="clock_title_oneplus_numbers" translatable="false">OnePlus Numbers</string>
 
     <!-- Oneplus Analog clock -->
-    <string name="clock_title_oneplus_minimal" translatable="false">OnePlus Minimal</string>
 
     <!-- Oneplus Analog clock -->
-    <string name="clock_title_oneplus_roman" translatable="false">OnePlus Roman</string>
 
     <!-- Oneplus Analog clock -->
-    <string name="clock_title_oneplus_analog" translatable="false">OnePlus Analog</string>
 
     <!-- Oneplus Analog clock -->
     <string name="clock_title_minimalism" translatable="false">Minimalism</string>
@@ -230,7 +224,7 @@
     <string name="omnijaws_detail_header">Weather</string>
     <string name="omnijaws_label_default">Weather</string>
     <string name="omnijaws_current_text">Now</string>
-    <string name="omnijaws_package_not_available">OmniJaws not available</string>
+    <string name="omnijaws_package_not_available">Weather service is not available</string>
     <string name="omnijaws_service_last_update">Last update:</string>
 
     <!-- Sleep Mode -->
