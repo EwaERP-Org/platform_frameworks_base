@@ -13,6 +13,11 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
+
+// Modified by EWA ERP, 2026-10:
+//  - SystemUI: remove the Bliss clock face
+//  - SystemUI: only the AOSP clock faces
+
 package com.android.keyguard.clock;
 
 import android.annotation.Nullable;

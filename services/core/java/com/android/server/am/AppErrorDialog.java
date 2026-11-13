@@ -14,6 +14,8 @@
  * limitations under the License.
  */
 
+// Modified by EWA ERP, 2026-10: Remove "Copy crash log URL" from the app crash dialog.
+
 package com.android.server.am;
 
 import static android.app.ActivityTaskManager.INVALID_TASK_ID;

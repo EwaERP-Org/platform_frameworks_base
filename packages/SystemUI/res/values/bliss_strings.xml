@@ -14,6 +14,9 @@
      See the License for the specific language governing permissions and
      limitations under the License.
 -->
+
+<!-- Modified by EWA ERP, 2026-10: SystemUI: only the AOSP clock faces. -->
+
 <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
 
     <!-- Text to use when the number in a notification info is too large

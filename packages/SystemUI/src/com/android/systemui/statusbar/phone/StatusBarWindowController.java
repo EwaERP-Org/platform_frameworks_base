@@ -14,6 +14,8 @@
  * limitations under the License.
  */
 
+// Modified by EWA ERP, 2026-10: SystemUI: hide the status bar by Settings.Global ewa_status_bar_visible.
+
 package com.android.systemui.statusbar.phone;
 
 import static android.view.WindowManager.LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_ALWAYS;

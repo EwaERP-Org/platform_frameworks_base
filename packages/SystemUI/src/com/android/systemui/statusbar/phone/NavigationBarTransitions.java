@@ -14,6 +14,8 @@
  * limitations under the License.
  */
 
+// Modified by EWA ERP, 2026-10: SystemUI: navigation bar color from Settings.Global ewa_navigation_bar_color.
+
 package com.android.systemui.statusbar.phone;
 
 import static android.view.WindowManagerPolicyConstants.NAV_BAR_MODE_3BUTTON;

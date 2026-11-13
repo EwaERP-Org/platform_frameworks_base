@@ -17,6 +17,9 @@
 ** limitations under the License.
 */
 -->
+
+<!-- Modified by EWA ERP, 2026-10: Remove "Copy crash log URL" from the app crash dialog. -->
+
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"

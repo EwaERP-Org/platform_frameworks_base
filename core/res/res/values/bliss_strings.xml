@@ -13,6 +13,9 @@
      See the License for the specific language governing permissions and
      limitations under the License.
 -->
+
+<!-- Modified by EWA ERP, 2026-10: Remove "Copy crash log URL" from the app crash dialog. -->
+
 <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
     <!-- Button that copies the url to the log of a crashed application -->
 

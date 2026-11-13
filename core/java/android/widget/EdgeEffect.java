@@ -14,6 +14,8 @@
  * limitations under the License.
  */
 
+// Modified by EWA ERP, 2026-10: EdgeEffect: no overscroll glow in EWA OS.
+
 package android.widget;
 
 import android.annotation.ColorInt;
